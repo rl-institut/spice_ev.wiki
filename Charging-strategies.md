@@ -22,7 +22,6 @@ Stationary batteries supported: :heavy_check_mark:
 
 Strategy option|default|explanation
 ---------------|-------|-----------
-EPS|10^-5|Difference at which two floats are considered equal
 ITERATIONS|12|Minimum depth of binary search to find charging power
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 
@@ -34,7 +33,6 @@ Stationary batteries supported: :heavy_check_mark:
 Strategy option|default|explanation
 ---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
-EPS|10^-5|Difference at which two floats are considered equal
 HORIZON|24|number of hours to look ahead
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 
@@ -52,7 +50,6 @@ Stationary batteries supported: :heavy_check_mark:
 
 Strategy option|default|explanation
 ---------------|-------|-----------
-EPS|10^-5|Difference at which two floats are considered equal
 HORIZON|24|number of hours to look ahead
 ITERATIONS|16|Minimum depth of binary search to find cost
 LOAD_STRAT|"greedy"|charging strategy, see above
@@ -65,7 +62,6 @@ Stationary batteries supported: :negative_squared_cross_mark:
 
 Strategy option|default|explanation
 ---------------|-------|-----------
-EPS|10^-2|Difference at which two floats are considered equal
 LOAD_STRAT|"greedy"|charging strategy. Supported: greedy, needy, balanced
 SAFE_DISCHARGE|0|adjsut how much energy above desired_soc can be given back
 USE_COST|False|keep cost constant over time, otherwise keep power constant 
@@ -82,5 +78,4 @@ Stationary batteries supported: :negative_squared_cross_mark:
 Strategy option|default|explanation
 ---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
-EPS|10^-3|Difference at which two floats are considered equal
 LOAD_STRAT|"needy"|charging strategy, see above
