@@ -4,6 +4,6 @@ The Wiki for everything that is not part of the [Readme](https://github.com/rl-i
 
 ## Table of content
 
-* [Charging strategies explained](../Charging-strategies)
-* [Command line options](../Command-line-options)
-* [File formats](../File-formats)
+* [Charging strategies explained](Charging-strategies)
+* [Command line options](Command-line-options)
+* [File formats](File-formats)
