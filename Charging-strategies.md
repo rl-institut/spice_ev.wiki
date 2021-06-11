@@ -1,6 +1,6 @@
 The core of SpiceEV are the different charging strategies. They decide how to react to events, when to charge the cars and by how much. To see how to set strategy options, refer to [this wiki page](Command-line-options).
 
-All charging strategies support the EPS option, which defines the difference under which two floating point numbers are considered equal. The default is 10^-5.
+All charging strategies support the `EPS` option, which defines the difference under which two floating point numbers are considered equal. The default is 10^-5.
 
 ### Greedy
 Your most basic and dumb strategy. Charges one vehicle after the next with full power until the desired state of charge (SoC) is reached. Depending on the grid connector (GC), multiple cars may be charged in one timestep.
