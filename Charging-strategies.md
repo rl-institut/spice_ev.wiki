@@ -1,4 +1,4 @@
-The core of SpiceEV are the different charging strategies. They decide how to react to events, when to charge the cars and by how much. To see how to set strategy options, see ...some other page...
+The core of SpiceEV are the different charging strategies. They decide how to react to events, when to charge the cars and by how much. To see how to set strategy options, refer to [this wiki page](../Command-line-options).
 
 
 ### Greedy
