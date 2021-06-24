@@ -78,5 +78,4 @@ Stationary batteries supported: :negative_squared_cross_mark:
 
 Strategy option|default|explanation
 ---------------|-------|-----------
-CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
 LOAD_STRAT|"needy"|charging strategy, see above
