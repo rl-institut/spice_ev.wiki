@@ -50,11 +50,18 @@ Refer to [simulate.cfg](../tree/master/examples/simulate.cfg) in examples folder
 
 ### Output (optional)
 File type: CSV<br>
+
+All power values are in kWh.
+
 Column | Description
 -------|------------
 timestep|simulation timestep, starting at 0
 time|datetime of timestep, isoformat
-sum power|total of used power
+grid power | power drawn from grid
+ext. loads | sum of external loads, e.g. building power (omitted if not present)
+feed-in | sum of renewable energy sources feed-in power (omitted if not present)
+surplus | unused power from feed-in (omitted if no feed-in present)
+sum CS power|total of power drawn by charging stations
 sum for each SimBEV use-case | SimBEV only
 \# occupied CS | number of charging stations with a car connected to it
 \# occupied for each SimBEV use-case | SimBEV only
