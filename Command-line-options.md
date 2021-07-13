@@ -9,6 +9,7 @@ command line options | short form | configuration file | description | default |
 (positional)||input|scenario json file|(must be set)|./simulate.py example.json
 --strategy|-s|strategy|charging strategy|greedy|--strategy balanced
 --visual|-v|visual|Show plots of the results.|None|./simulate.py example.json -v
+--eta||eta|Show estimated remaining time instead of progress bar. Not recommended for fast computations.|False|./simulate.py example.json --eta
 --margin|-m|margin|Add margin for desired SOC [0.0 - 1.0]. margin=0.05 means the simulation will not abort if vehicles reach at least 95%% of the desired SOC before leaving. margin=1 -> the simulation continues with every positive SOC value.|0.05|--margin 1
 --strategy-option|-so|strategy_option|set charging strategy options. For configuration file, see simulate.cfg in examples directory. For supported options, refer to the [strategy page](Charging-strategies).|`[]`|-so CONCURRENCY 0.5
 --output|-o|output|Generate output file.|None|--output output.csv
