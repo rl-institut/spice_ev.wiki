@@ -10,6 +10,7 @@ Your most basic and dumb strategy. Charges one vehicle after the next with full 
 May charge above the desired SoC if there is surplus feed-in power or the energy price is cheap.
 
 Stationary batteries supported: :heavy_check_mark: 
+V2G supported: :heavy_check_mark: 
 
 Strategy option|default|explanation
 ---------------|-------|-----------
@@ -21,7 +22,8 @@ Each car is charged such that it uses its complete standing time to reach the de
 
 Implementation notice: uses a binary search to find the minimum viable charging power.
 
-Stationary batteries supported: :heavy_check_mark: 
+Stationary batteries supported: :heavy_check_mark:
+V2G supported: :heavy_check_mark:  
 
 Strategy option|default|explanation
 ---------------|-------|-----------
@@ -32,6 +34,7 @@ PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 Moves charging events to times with lowest energy prices. Only one grid connector supported.
 
 Stationary batteries supported: :heavy_check_mark: 
+V2G supported: (:heavy_check_mark:, PR pending)
 
 Strategy option|default|explanation
 ---------------|-------|-----------
@@ -50,6 +53,7 @@ The computed cost is used to find the corresponding power for each future timest
 - individual: cost is not computed for whole fleet, but for each vehicle individually
 
 Stationary batteries supported: :heavy_check_mark:
+V2G supported: :negative_squared_cross_mark: 
 
 Strategy option|default|explanation
 ---------------|-------|-----------
@@ -58,26 +62,28 @@ ITERATIONS|16|Minimum depth of binary search to find cost
 LOAD_STRAT|"greedy"|charging strategy, see above
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 
-### V2G
-Vehicle-to-grid/vehicle-to-home. Similar to Inverse, but can feed energy back for local use. No __inidvidual__ charging sub-strategy. Only considers time until all cars have left, at most 24 hours. Only one grid connector supported.
-
-Stationary batteries supported: :negative_squared_cross_mark: 
-
-Strategy option|default|explanation
----------------|-------|-----------
-LOAD_STRAT|"greedy"|charging strategy. Supported: greedy, needy, balanced
-SAFE_DISCHARGE|0|adjsut how much energy above desired_soc can be given back
-USE_COST|False|keep cost constant over time, otherwise keep power constant 
-
-### Schedule
-Allocate power according to grid operator schedule. Implements different sub-strategies:
+### Schedule / ScheduleForesight
+Allocate power according to grid operator schedule. ScheduleForesight looks into the future (until all cars have left, at most 24h) and tries to adjust schedule so that all cars can be charged for the next trip. Implements different sub-strategies:
 
 - greedy: Cars charge as much as possible to reach the set schedule. Vehicles below desired SoC get charged first, then in order of departure.
 - needy: Cars charge in proportion to the energy required to reach their desired SoC. All cars charge at the same time to reach the desired schedule. Cars not in need of much power are handled first, as they may fall below their minimum power limit and leave more power to the rest of the fleet.
 - balanced: The scheduled power target is distributed evenly among the fleet. If this causes vehicles to fall below their minimum power limit, cars are excluded from charging in order of importance (fully charged, time of departure).
 
-Stationary batteries supported: :negative_squared_cross_mark: 
+If ScheduleForesight takes too long, you may try to increase the EPS parameter.
+
+Stationary batteries supported: :heavy_check_mark: 
+V2G supported: (:heavy_check_mark:, ScheduleForesight only)
 
 Strategy option|default|explanation
 ---------------|-------|-----------
 LOAD_STRAT|"needy"|charging strategy, see above
+
+### PeakLoadWindow
+Given a time window of high load, tries to charge outside this window. Different sub-strategies supported (see Inverse strategy).
+
+Stationary batteries supported: :heavy_check_mark:
+V2G supported: :negative_squared_cross_mark: 
+
+Strategy option|default|explanation
+---------------|-------|-----------
+LOAD_STRAT|"greedy"|charging strategy, see Inverse
