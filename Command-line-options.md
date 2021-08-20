@@ -23,6 +23,7 @@ command line options | short form | configuration file | description | default |
 ---------------------|------------|--------------------|-------------|---------|--------
 (positional)||output|output file name|(must be set)|./generate.py scenario.json
 --cars||cars|Set number of cars for a vehicle type.|(`[]`, continues with 2 golf and 3 sprinter)|--cars 100 sprinter
+--v2g||v2g|Are vehicles capable of vehicle-to-grid?|False|--v2g, v2g = true
 --days||days|Set duration of scenario as number of days.|30|--days 7
 --interval||interval|Set number of minutes for each timestep (Δt).|15|--interval 60
 --min-soc||min_soc|Set minimum desired SoC (0%-100%) for each charging process.|80|--min-soc 50
@@ -71,8 +72,19 @@ command line options | short form | configuration file | description | default |
 |||std_avg_price|Only from config: set standard deviation around average price|1.5|
 --config||(no effect)|Use configuration file to set arguments. Overrides command line arguments.|None|--config examples/generate.cfg
 
-### CSV file options
+### generate_schedule.py
+Compute flexibility and schedule for a given scenario. Automatically includes schedule in scenario file.
 
+command line options | short form | configuration file | description | default | example
+---------------------|------------|--------------------|-------------|---------|--------
+(positional)||scenario|Scenario JSON file name|(must be set)|./generate_schedule.py example.json
+--input||input|Timeseries with power and curtailment. Columns: abregelung, brutto (timestamp ignored)|(must be set)|input = nsm.csv
+--output||output|Resulting schedule file name.|\<scenario>_schedule.csv|output = schedule.csv
+--max-load-range||max_load_range|Fraction below maximum load where charging is prohibited.|0.1|--max-load-range 0
+--visual|-v|visual|Plot flexibility and schedule.|False|visual = true
+--config||(no effect)|Use configuration file to set arguments. Overrides command line arguments.|None|--config examples/generate.cfg
+
+### CSV file options
 key | description | example value
 ----|-------------|--------------
 start_time | Timestamp of first entry in isoformat. | (Should be the same as your scenario. When in doubt, don't touch it)
