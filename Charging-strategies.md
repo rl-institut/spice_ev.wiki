@@ -2,7 +2,7 @@ The core of SpiceEV are the different charging strategies. They decide how to re
 
 All charging strategies support the `EPS` option, which defines the difference under which two floating point numbers are considered equal. The default is 10^-5.
 
-Every strategy also supports `allow_negative_soc`. This option sets negative SoCs to `0` and continues the simulation instead of aborting. The default value is `False`, setting it to `True` will activate the option.
+Every strategy also supports the strategy option `allow_negative_soc`. This option sets negative SoCs to `0` and continues the simulation instead of aborting. The default value is `False`, setting it to `True` will activate the option.
 
 ### Greedy
 Your most basic and dumb strategy. Charges one vehicle after the next with full power until the desired state of charge (SoC) is reached. Depending on the grid connector (GC), multiple cars may be charged in one timestep.
