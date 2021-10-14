@@ -111,3 +111,16 @@ Strategy option|default|explanation
 LOAD_STRAT|"greedy"|charging strategy, see Inverse
 
 ### FlexWindow
+There are time windows during which charging is encouraged and there are those where it is discouraged. These time windows are determined by the grid operator (similar to Schedule strategy). During those windows where charging is encouraged the vehicles are charged with one of the following sub-strategies:
+
+- greedy: charge vehicles that are below their desired SOC level one after the other, the rest is ordered by time of departure (earlier departures charged first)
+- needy: charge vehicles with little power missing to desired SoC first, vehicles are charged one after the other 
+- balanced (DEFAULT): Go through vehicles one by one determining the amount of power for charging such that vehicle uses entire cross section of standing time and charging window
+
+If not all vehicles can be charged during the time windows where charging is encouraged, the rest of the energy is charged in non-charging windows. The remaining energy consumption of the entire fleet is balanced out across all non-charging windows to keep power peaks as low as possible.
+
+CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
+HORIZON|24|number of hours to look ahead
+PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
+DISCHARGE_LIMIT|0|V2G: maximum depth of discharge [0-1]
+LOAD_STRAT|balanced|Sub-strategies for behaviour within charging windows (see description above for options and explanations
