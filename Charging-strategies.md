@@ -44,7 +44,18 @@ PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 DISCHARGE_LIMIT|0|V2G: maximum depth of discharge [0-1]
 
 ### BalancedMarket
+When using this strategy, price information within the next *HORIZON* hours is evaluated. The goal is to divide standing times into periods of equal prices. A vehicle is now charged such that is uses the entire duration of all periods with the lowest price combined to reach its desired SOC. In case that time is not sufficient the periods of the second cheapest price are used to charge as much of the remaining delta SOC as possible, again in a balanced way with respect to power.  
 
+Stationary batteries supported: :heavy_check_mark: 
+V2G supported: :heavy_check_mark:
+
+Strategy option|default|explanation
+---------------|-------|-----------
+CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
+HORIZON|24|number of hours to look ahead
+PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
+DISCHARGE_LIMIT|0|V2G: maximum depth of discharge [0-1]
+V2G_POWER_FACTOR|1|Fraction of max battery power used for discharge process [0-1]
 
 ### Inverse
 Charging strategy that prioritizes times with lower power costs. The idea is to find the minimum viable cost threshold (per car or for the whole fleet). This way, timesteps with less external load and smaller costs are prioritized for loading. In times with low cost, the maximum available power is used, no computation needed.
@@ -83,7 +94,12 @@ Strategy option|default|explanation
 LOAD_STRAT|"needy"|charging strategy, see above
 
 ### PeakLoadWindow
-Given a time window of high load, tries to charge outside this window. Different sub-strategies supported (see Inverse strategy).
+Given a time window of high load, tries to charge outside this window. Different sub-strategies supported:
+
+- greedy: vehicles charge as much as possible, one after the other (vehicles below desired SoC charge first)
+- needy: power is allocated according to missing power needed to reach the desired SoC
+- balanced: power is distributed evenly among vehicles below desired SoC. Surplus is then distributed evenly among all cars
+- individual: cost is not computed for whole fleet, but for each vehicle individually
 
 Stationary batteries supported: :heavy_check_mark:
 V2G supported: :negative_squared_cross_mark: 
