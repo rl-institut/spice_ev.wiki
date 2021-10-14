@@ -34,13 +34,17 @@ PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 Moves charging events to times with lowest energy prices. Only one grid connector supported.
 
 Stationary batteries supported: :heavy_check_mark: 
-V2G supported: (:heavy_check_mark:, PR pending)
+V2G supported: :heavy_check_mark:
 
 Strategy option|default|explanation
 ---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
 HORIZON|24|number of hours to look ahead
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
+DISCHARGE_LIMIT|0|V2G: maximum depth of discharge [0-1]
+
+### BalancedMarket
+
 
 ### Inverse
 Charging strategy that prioritizes times with lower power costs. The idea is to find the minimum viable cost threshold (per car or for the whole fleet). This way, timesteps with less external load and smaller costs are prioritized for loading. In times with low cost, the maximum available power is used, no computation needed.
@@ -87,3 +91,5 @@ V2G supported: :negative_squared_cross_mark:
 Strategy option|default|explanation
 ---------------|-------|-----------
 LOAD_STRAT|"greedy"|charging strategy, see Inverse
+
+### FlexWindow
