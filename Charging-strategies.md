@@ -15,7 +15,8 @@ V2G supported: :heavy_check_mark:
 Strategy option|default|explanation
 ---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
-PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh \
+PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh 
+\
 
 ### Balanced
 Each car is charged such that it uses its complete standing time to reach the desired SoC. May charge more power (and above the desired SoC) if there is surplus feed-in power or the energy price is cheap.
