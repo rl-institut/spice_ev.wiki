@@ -119,8 +119,10 @@ There are time windows during which charging is encouraged and there are those w
 
 If not all vehicles can be charged during the time windows where charging is encouraged, the rest of the energy is charged in non-charging windows. The remaining energy consumption of the entire fleet is balanced out across all non-charging windows to keep power peaks as low as possible.
 
+Strategy option|default|explanation
+---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
 HORIZON|24|number of hours to look ahead
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 DISCHARGE_LIMIT|0|V2G: maximum depth of discharge [0-1]
-LOAD_STRAT|balanced|Sub-strategies for behaviour within charging windows (see description above for options and explanations
+LOAD_STRAT|balanced|Sub-strategies for behaviour within charging windows (see description above for options and explanations)
