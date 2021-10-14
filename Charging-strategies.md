@@ -16,6 +16,7 @@ Strategy option|default|explanation
 ---------------|-------|-----------
 CONCURRENCY|1.0|Reduce maximum available power at each charging station. A value of 0.5 means only half the power is available.
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh 
+
 \
 
 ### Balanced
