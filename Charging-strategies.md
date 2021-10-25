@@ -33,7 +33,8 @@ ITERATIONS|12|Minimum depth of binary search to find charging power
 PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 
 ### GreedyMarket
-Moves charging events to times with lowest energy prices. Only one grid connector supported.
+This algorithm first determines the cheapest group of time intervals sufficient to charge all vehicles according to their needs.
+Moves all charging events to those time intervals and charges them with full power, similar to the greedy strategy. Only one grid connector supported.
 
 Stationary batteries supported: :heavy_check_mark: 
 V2G supported: :heavy_check_mark:
