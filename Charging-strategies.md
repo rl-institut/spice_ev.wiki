@@ -20,7 +20,7 @@ PRICE_THRESHOLD|0.001|A price below this is considered cheap. Unit: € / 1 kWh
 
 
 ### Balanced
-Each car is charged such that it uses its complete standing time to reach the desired SoC. May charge more power (and above the desired SoC) if there is surplus feed-in power or the energy price is cheap.
+Each car is charged such that it uses its complete standing time to reach the desired SoC. May charge more power (and above the desired SoC) if there is surplus feed-in power or if the energy price falls below a certain PRICE_THRESHOLD.
 
 Implementation notice: uses a binary search to find the minimum viable charging power.
 
